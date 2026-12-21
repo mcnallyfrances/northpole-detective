@@ -21,12 +21,20 @@ No build step and no dependencies.
 
 The prototype includes:
 
-- Explorable pixel-art North Pole village
+- Explorable pixel-art North Pole village with solid buildings
+- Enterable interiors (walk up into a door; walk onto the EXIT mat to leave):
+  - Stable: hay bales, feed trough, 8 named reindeer chambers + 2 baby chambers, reindeer gumdrop-and-bell collars
+  - Library: shelves of Christmas/magic books floating into elves' hands
+  - Bedchamber: two rows of elf beds + big Santa and Mrs. Claus beds
+  - Lockers: red/green/white lockers, some open with spare elf clothing
+- Magical snow floats characters outdoors; gingerbread tiles stop the floating indoors
+- Sparkles over the doors of buildings that still hide a clue
+- Save state in localStorage (PLAY AGAIN clears it)
 - Snowman detective and Pivot
 - Cupcake Jingles opening conversation
 - Scarlet Sugarplum's suspicious reindeer-shepherd story
 - Four clue locations
-- Pivot's trap scan near the stable
+- Pivot's trap scan: a trip wire inside the stable that only shows when Pivot is close, and blocks the path so you go around it
 - Detective bag
 - Five-suspect chart
 - Highlighter / NOT THE CULPRIT mechanic
@@ -78,16 +86,18 @@ This mapping came from the original story notes and can be changed when Mady rev
 
 Keep this dependency-free unless there is a strong reason to add a framework.
 
-1. Split the single village into proper enterable interior scenes.
-2. Add the stable: hay, 8 occupied reindeer chambers + 2 baby chambers.
-3. Add the library: Christmas/magic books floating into elves' hands.
-4. Add the bedchamber: rows of elf beds + large Santa/Mrs. Claus beds.
-5. Add red/green/white lockers with spare elf clothing.
+Done: interior scenes (stable, library, bedchamber, lockers), save state, wall collision.
+
+Questions for Mady:
+- What do the reindeer collars whisper? (Collars are drawn; no words yet.)
+- Should STAMP THE CULPRIT wait until all four other elves are highlighted NOT THE CULPRIT? Right now it doesn't.
+- Does Santa's Workshop open? Its door is locked for now.
+
+Next:
 6. Add questioning igloos and branching suspect conversations.
 7. Add proper sprite sheets and pixel animations while preserving the existing game logic.
 8. Add sound effects/music using original or appropriately licensed assets only.
-9. Add save state/localStorage.
-10. Improve collision, entrances, clue ordering, accessibility, and mobile controls.
+9. Improve clue ordering, accessibility, and mobile controls.
 
 ## Hosting on GitHub Pages
 
