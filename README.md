@@ -89,10 +89,15 @@ Keep this dependency-free unless there is a strong reason to add a framework.
 
 Done: interior scenes (stable, library, bedchamber, lockers), save state, wall collision.
 
-Questions for Mady:
-- What do the reindeer collars whisper? (Collars are drawn; no words yet.)
-- Should STAMP THE CULPRIT wait until all four other elves are highlighted NOT THE CULPRIT? Right now it doesn't.
-- Does Santa's Workshop open? Its door is locked for now.
+Mady's December 22 edits (done):
+- Reindeer collars whisper a hint toward a clue the detective still needs (SPACE / ACT next to a stall).
+- STAMP THE CULPRIT stays locked until all four other elves are marked NOT THE CULPRIT on the chart.
+- Santa's Workshop is open to explore (presents, workbenches, elves). No mystery clue inside.
+- Christmas trees have collision; the detective and Pivot walk around them.
+- Elf break area east of the buildings: picnic blanket, baskets of food, and the North Pole basketball court
+  (snowy ground, blue-dyed-snow markings, pretzel-stick poles, gummy candy rims, licorice nets, two-gumdrop ball you can push).
+- Gentle drifting snow across the whole outdoor village.
+- Pixel icicles under every gingerbread roof.
 
 Next:
 6. Add questioning igloos and branching suspect conversations.
