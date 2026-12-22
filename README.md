@@ -14,7 +14,8 @@ No build step and no dependencies.
 
 - Move: arrow keys or WASD
 - Interact: Space or E
-- Mobile/tablet: on-screen D-pad + ACT button
+- Mobile/tablet: on-screen D-pad + ACT button below the game (beside it in landscape), or tap anywhere to walk there. Tap a building to walk in; tap a clue, Cupcake or Santa to walk over and act.
+- Phones zoom in and follow the detective.
 - Use BAG and CHART buttons for clues and suspect elimination
 
 ## Current prototype
@@ -98,6 +99,11 @@ Next:
 7. Add proper sprite sheets and pixel animations while preserving the existing game logic.
 8. Add sound effects/music using original or appropriately licensed assets only.
 9. Improve clue ordering, accessibility, and mobile controls.
+
+## Hosting
+
+Live at https://francesmcnally.com/northpole-detective/ (a copy in the `northpole-detective/` folder of the portfolio repo). After changing the game here, copy index.html, game.js and style.css into that folder too.
+Also served at https://mcnallyfrances.github.io/northpole-detective/.
 
 ## Hosting on GitHub Pages
 

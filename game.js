@@ -218,10 +218,55 @@ function move(dx,dy){
 function bumped(){
  if(state.scene==="Stable"&&hit(feet(player.x,player.y+4),{x:trap.x-6,y:trap.y-8,w:trap.w+12,h:trap.h+16})&&now()-lastBark>2500){lastBark=now();toast("WOOF! 🔔 Pivot blocks the trip wire. Go around it!")}
 }
+// ---------- phones: zoomed camera + tap to walk ----------
+const cam={x:0,y:0};
+function zoom(){return c.clientWidth&&c.clientWidth<700?1.6:1}
+let walkTarget=null;
+// Grid pathfinding (BFS) so tap-to-walk goes around buildings, beds and tables.
+function findPath(tx,ty){
+ const G=12,cols=Math.ceil(W/G),rows=Math.ceil(H/G),bd=bounds();
+ const ok=(i,j)=>{const px=i*G+G/2,py=j*G+G/2;return i>=0&&j>=0&&i<cols&&j<rows&&px>=bd.x1&&px<=bd.x2&&py>=bd.y1&&py<=bd.y2&&!blocked(px,py)};
+ const si=Math.floor(player.x/G),sj=Math.floor(player.y/G),key=(i,j)=>j*cols+i;
+ const prev=new Map([[key(si,sj),-1]]),q=[[si,sj]];let best=[si,sj],bestD=Math.hypot(player.x-tx,player.y-ty);
+ for(let h=0;h<q.length;h++){const[i,j]=q[h],d=Math.hypot(i*G+G/2-tx,j*G+G/2-ty);if(d<bestD){bestD=d;best=[i,j]}if(d<G)break;
+  for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const ni=i+di,nj=j+dj,k=key(ni,nj);
+   if(prev.has(k)||!ok(ni,nj)||(di&&dj&&(!ok(i+di,j)||!ok(i,j+dj))))continue;prev.set(k,key(i,j));q.push([ni,nj])}}
+ const path=[];let k=key(best[0],best[1]);while(k!==-1&&k!==key(si,sj)){path.unshift({x:(k%cols)*G+G/2,y:Math.floor(k/cols)*G+G/2});k=prev.get(k)}
+ if(path.length&&bestD<G*2)path.push({x:tx,y:ty});
+ return path;
+}
+function walkStep(){
+ const t=walkTarget,w=t.path[0];if(!w){arrive();return}
+ const ddx=w.x-player.x,ddy=w.y-player.y;
+ if(Math.hypot(ddx,ddy)<3){t.path.shift();t.stuck=0;return}
+ const bx=player.x,by=player.y,scene=state.scene;
+ move(Math.abs(ddx)>1?ddx:0,Math.abs(ddy)>1?ddy:0);
+ if(state.scene!==scene){walkTarget=null;return}
+ if(Math.hypot(player.x-bx,player.y-by)<.3){if(++t.stuck>12){if(t.path.length>1){t.path.shift();t.stuck=0}else arrive()}}else t.stuck=0;
+}
+function arrive(){const t=walkTarget;walkTarget=null;if(t&&t.act)action()}
+function tapWorld(e){
+ const r=c.getBoundingClientRect(),z=zoom();
+ return{x:(e.clientX-r.left)*W/r.width/z+cam.x,y:(e.clientY-r.top)*H/r.height/z+cam.y};
+}
+c.addEventListener("pointerdown",e=>{
+ e.preventDefault();if(state.dialogue||anyModal())return;
+ const p=tapWorld(e);let tx=p.x,ty=p.y-14,act=false,extra=[];
+ // tapping a clue, Cupcake or Santa walks there and acts on arrival
+ const spots=clues.filter(q=>q.scene===state.scene&&!state.clues.includes(q.id)).map(q=>({x:q.x,y:q.y+10}));
+ if(state.scene==="village")spots.push({x:npc.x,y:npc.y+34},{x:santa.x,y:santa.y+34});
+ const sp=spots.find(s=>Math.hypot(s.x-p.x,s.y-14-p.y)<45);
+ if(sp){tx=sp.x;ty=sp.y;act=true}
+ // tapping a building walks to its door and in; tapping near the exit mat walks out
+ if(state.scene==="village"){const b=buildings.find(b=>b.enter&&p.x>b.x&&p.x<b.x+b.w&&p.y>b.y&&p.y<b.y+b.h+10);if(b){tx=b.doorX+17;ty=b.y+b.h+16;extra=[{x:tx,y:b.y+b.h-20}]}}
+ else if(p.y>H-60&&Math.abs(p.x-480)<90){tx=480;ty=H-34;extra=[{x:480,y:H}]}
+ walkTarget={path:findPath(tx,ty).concat(extra),stuck:0,act,x:tx,y:ty};
+});
 function update(){
  if(!state.dialogue&&!anyModal()){
   let dx=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0),dy=(keys.ArrowDown||keys.s?1:0)-(keys.ArrowUp||keys.w?1:0);
-  if(dx||dy)move(dx,dy);
+  if(dx||dy){walkTarget=null;move(dx,dy)}
+  else if(walkTarget)walkStep();
  }
  let p="";
  if(state.scene==="village"){
@@ -231,7 +276,11 @@ function update(){
  }
  if(!p){let q=nearClue();if(q)p=`SPACE: Inspect sparkling clue — ${q.at}`}
  if(!p&&state.scene!=="village"&&player.y>H-70&&Math.abs(player.x-480)<80)p="▼ Walk onto the mat to go outside";
- setPrompt(p);draw();requestAnimationFrame(update)
+ setPrompt(p);
+ const z=zoom();cam.x=z>1?Math.max(0,Math.min(W-W/z,player.x-W/z/2)):0;cam.y=z>1?Math.max(0,Math.min(H-H/z,player.y-H/z/2)):0;
+ x.setTransform(z,0,0,z,-cam.x*z,-cam.y*z);draw();
+ if(walkTarget){x.globalAlpha=.6;x.strokeStyle="#ffe75d";x.lineWidth=2;x.beginPath();x.arc(walkTarget.x,walkTarget.y+14,8,0,7);x.stroke();x.globalAlpha=1}
+ x.setTransform(1,0,0,1,0,0);requestAnimationFrame(update)
 }
 function anyModal(){return !$("#bagPanel").classList.contains("hidden")||!$("#chartPanel").classList.contains("hidden")||!$("#evidencePanel").classList.contains("hidden")||!$("#endingPanel").classList.contains("hidden")}
 const intro=[
@@ -311,8 +360,13 @@ $("#bagBtn").onclick=()=>{renderBag();$("#bagPanel").classList.remove("hidden")}
 $("#chartBtn").onclick=()=>{renderChart();$("#chartPanel").classList.remove("hidden")};
 document.querySelectorAll(".close").forEach(b=>b.onclick=()=>b.parentElement.classList.add("hidden"));
 $("#highlighterBtn").onclick=()=>{state.highlighter=true;renderChart();toast("Highlighter ready! Tap an elf contradicted by a clue.")};
-$("#accuseBtn").onclick=finish;$("#restartBtn").onclick=()=>{clearSave();location.reload()};$("#actionBtn").onclick=action;
-document.querySelectorAll("[data-key]").forEach(b=>{let k=b.dataset.key;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+$("#accuseBtn").onclick=finish;$("#restartBtn").onclick=()=>{clearSave();location.reload()};$("#actionBtn").addEventListener("pointerdown",e=>{e.preventDefault();const b=e.currentTarget;b.classList.add("down");setTimeout(()=>b.classList.remove("down"),150);action()});
+document.querySelectorAll("[data-key]").forEach(b=>{const k=b.dataset.key;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys[k]=true;walkTarget=null;b.classList.add("down");try{b.setPointerCapture(e.pointerId)}catch(_){}});
+ ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>{keys[k]=false;b.classList.remove("down")}));
+});
+document.querySelectorAll("#touchControls button").forEach(b=>{b.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});b.addEventListener("contextmenu",e=>e.preventDefault())});
+c.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
 // test hook for automated playtests (harmless for players)
 window.__npd={state,player,clues,enter:n=>enterBuilding(buildings.find(b=>b.name===n)),exit:exitBuilding};
 load();renderBag();renderChart();update();
