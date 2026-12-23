@@ -120,3 +120,22 @@ Also served at https://mcnallyfrances.github.io/northpole-detective/.
 ## Hosting on GitHub Pages
 
 For a repository named `northpole-detective`, place these files at the repository root. In GitHub, enable Pages for the main branch/root folder. No compile step is needed.
+
+## December 23 complete update (current version)
+
+The complete build replaces the earlier five-suspect rules. Current canon:
+- Fifteen elf suspects; a different culprit each new case, with evidence generated to match. Find four clues, mark the fourteen innocent elves, then Santa's stamp unlocks. New Case keeps stars, purchases and creations.
+- Each correct doorway maths puzzle gives two golden stars (second-grade addition and subtraction, hints, unlimited retries). Mall buildings cost six stars each.
+- Las Luces Christmas mall (Elf Outfits, Tree Treasures, Guest House, Ice Rink, Lost & Found, Grocery, Sleigh & Skate, Aurora Tower; Igloo Yard and Candy Garden are free), rooftop lights on the music's beat, dancing elves.
+- Christmas Kitchen with baking, Mimi's Meatballs, Pivot's treats and the secret passage.
+- Donut river, Oreo road with gingerbread cars, block igloo building, candy-cane gardening.
+- Snow park: Snowbell giant piano with song recording, Candy Mountain sledding, marshmallow trampoline.
+- Swirling pink and blue sky, twinkling stars, gentle snow, background music after the first tap, speech bubbles, softer indoor floors.
+
+Added while deploying:
+- Pivot redrawn as a fluffy golden teddy-bear Goldendoodle (same collar and bell).
+- Village strip under the game: shows where you are and taps to travel to Village, Kitchen, River, Mall or Snow park.
+- An arrow at the screen edge points to the next mystery step (Cupcake, a clue building, or Santa) when it is off screen.
+- Tablets held sideways: the game fits the screen height and the arrows and ACT sit in the game's lower corners.
+- Map stop for Santa's Workshop no longer lands inside the big tree.
+- File links carry a version (?v=) so browsers load the newest files.
