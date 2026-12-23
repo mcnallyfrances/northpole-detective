@@ -99,6 +99,13 @@ Mady's December 22 edits (done):
 - Gentle drifting snow across the whole outdoor village.
 - Pixel icicles under every gingerbread roof.
 
+
+Mady's December 23 update (stars, done):
+- Each door asks a story addition or subtraction problem (answers 0 to 100). Solving it opens the room and earns one golden star; wrong answers give a hint, and Go back leaves without a star.
+- Christmas Kitchen at the east end of the village: baking table, microwave, oven, Pivot's treats, and a secret passage to Santa's Workshop.
+- Star shop: a doggy donut for Pivot (1 star) and decorations for the big village tree (2 stars each, once each). Regular food is free.
+- Saved progress includes stars and tree decorations; resuming a saved room does not award a second star.
+
 Next:
 6. Add questioning igloos and branching suspect conversations.
 7. Add proper sprite sheets and pixel animations while preserving the existing game logic.
